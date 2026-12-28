@@ -53,11 +53,11 @@ narma10 3 {'val_nrmse': 1.0202428024213954, 'test_nrmse': 0.9292414294400412, 't
 narma10 4 {'val_nrmse': 0.3098010370031878, 'test_nrmse': 0.26625614359241223, 'train_seconds': 10.71382408903446, 'params': 12865, 'channels': 64, 'diverged': False}
 narma10 5 {'val_nrmse': 0.5000975059762438, 'test_nrmse': 0.486001728193722, 'train_seconds': 11.009450469980948, 'params': 12865, 'channels': 64, 'diverged': False}
 narma10 6 {'val_nrmse': 0.31177371036821105, 'test_nrmse': 0.28923981037472013, 'train_seconds': 10.267127906961832, 'params': 12865, 'channels': 64, 'diverged': False}
-/mnt/c/Users/vinicius/Documents/projetos/experimentsAI_wt_E000077/experiments/E000077-ssm-vs-gru-reservoir/src/tasks.py:16: RuntimeWarning: overflow encountered in scalar multiply
+experiments/E000077-ssm-vs-gru-reservoir/src/tasks.py:16: RuntimeWarning: overflow encountered in scalar multiply
   y[t + 1] = 0.3 * y[t] + 0.05 * y[t] * y[t - 9:t + 1].sum() + 1.5 * u[t - 9] * u[t] + 0.1
-/mnt/c/Users/vinicius/Documents/projetos/experimentsAI_wt_E000077/experiments/E000077-ssm-vs-gru-reservoir/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+experiments/E000077-ssm-vs-gru-reservoir/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
   x = um.subtract(arr, arrmean, out=...)
-/mnt/c/Users/vinicius/Documents/projetos/experimentsAI_wt_E000077/experiments/E000077-ssm-vs-gru-reservoir/src/tasks.py:68: RuntimeWarning: invalid value encountered in subtract
+experiments/E000077-ssm-vs-gru-reservoir/src/tasks.py:68: RuntimeWarning: invalid value encountered in subtract
   return ((u - mu) / sd).astype(np.float64), ((y - ym) / ys).astype(np.float64)
 narma10 7 {'val_nrmse': 1.0, 'test_nrmse': 1.0, 'train_seconds': 10.861980671004858, 'params': 12865, 'channels': 64, 'diverged': True}
 narma10 8 {'val_nrmse': 0.20181125584728998, 'test_nrmse': 0.19875966593745453, 'train_seconds': 11.411465494020376, 'params': 12865, 'channels': 64, 'diverged': False}
