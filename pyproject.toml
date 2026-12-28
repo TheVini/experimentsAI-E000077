@@ -1,0 +1,17 @@
+[project]
+name = "e077-ssm-vs-gru-reservoir"
+version = "0.1.0"
+description = "ExperimentsAI E000077: diagonal state space model vs GRU and deep reservoir on sequence prediction tasks"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "scikit-learn",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false

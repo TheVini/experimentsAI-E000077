@@ -1,0 +1,18 @@
+{
+ "task": "memory30",
+ "arm": "ssm",
+ "seed": 5,
+ "data_seed": 105,
+ "cfg": {
+  "lr": 0.01431197914408148,
+  "weight_decay": 0.01455404133145439,
+  "clip": 0.1833739442981073,
+  "dt_scale": 2.4184807266198343
+ },
+ "val_nrmse": 0.24710959816933198,
+ "test_nrmse": 0.2387821785997767,
+ "train_seconds": 10.513239831023384,
+ "params": 12865,
+ "channels": 64,
+ "diverged": false
+}

@@ -1,0 +1,18 @@
+{
+ "task": "narma10",
+ "arm": "ssm",
+ "seed": 3,
+ "data_seed": 103,
+ "cfg": {
+  "lr": 0.011270570898211237,
+  "weight_decay": 0.0008260343952906789,
+  "clip": 1.1114013267743783,
+  "dt_scale": 2.1525477194100353
+ },
+ "val_nrmse": 1.0202428024213954,
+ "test_nrmse": 0.9292414294400412,
+ "train_seconds": 10.109940888010897,
+ "params": 12865,
+ "channels": 64,
+ "diverged": false
+}

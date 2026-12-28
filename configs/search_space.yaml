@@ -1,0 +1,23 @@
+# E000077. Diagonal state space model (arm `ssm`) against the trained GRU and the deep reservoir (arm `desn`) of E000018-r2 on the same 4 synthetic tasks.
+# The ssm arm: 12 INDEPENDENT random-search trials per task (own random stream), each with 3 tuning seeds on the fixed tuning sequence (version 1 of E000018, data seeds 1-4),
+# scored by the mean validation nRMSE; final runs: every seed generates a NEW sequence (data seed = 100 + seed), the same sequences as in E000018-r2.
+# The gru and desn arms are NOT rerun: their final runs (tuned in E000018-r2 with the same budget of 12 trials x 3 tuning seeds, same data seeds) are copied unchanged into results/baseline.
+sampler_seed: 20261277
+n_trials: 12
+tune_seeds: [1000, 1001, 1002]
+final_data_seed_base: 100
+final_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+ssm_steps: 1500            # same optimizer steps, batch and window as the GRU of E000018-r2
+ssm_batch: 32
+ssm_window: 100
+ssm_modes: 8               # complex modes per channel (state size 16 reals per channel); channels chosen so that the trainable parameters match the GRU (hidden 64) on the same input
+ssm_layers: 2
+ranges:
+  lr:           {dist: loguniform, low: 1.0e-3, high: 3.0e-2}
+  weight_decay: {dist: loguniform, low: 1.0e-6, high: 1.0e-1}
+  clip:         {dist: loguniform, low: 0.1,    high: 10.0}
+  dt_scale:     {dist: loguniform, low: 0.3,    high: 3.0}
+hyper:
+  ssm: [lr, weight_decay, clip, dt_scale]      # 4 hyperparameters (the GRU arm has 3, the deep reservoir 5)
+arms:
+  ssm: "diagonal state space model, S4D-Lin initialisation, 2 layers, channels matched to the GRU's trainable parameters, AdamW 1500 steps, windows of 100"

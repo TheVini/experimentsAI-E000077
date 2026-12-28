@@ -1,0 +1,18 @@
+{
+ "task": "lorenz",
+ "arm": "ssm",
+ "seed": 1,
+ "data_seed": 101,
+ "cfg": {
+  "lr": 0.01789266731331844,
+  "weight_decay": 0.056800084330222926,
+  "clip": 0.12290844351200826,
+  "dt_scale": 0.6321194190636317
+ },
+ "val_nrmse": 1.2178977175912769,
+ "test_nrmse": 1.148212184114598,
+ "train_seconds": 11.379891299002338,
+ "params": 13326,
+ "channels": 65,
+ "diverged": false
+}

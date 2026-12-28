@@ -1,0 +1,171 @@
+id: E000077
+title: Diagonal state space model against the trained GRU and the deep reservoir on four sequence tasks, with matched trainable
+  parameters
+slug: ssm-vs-gru-reservoir
+status: concluded
+derived_from: E000018
+techniques:
+- diagonal state space model (S4D-Lin initialisation)
+- trained GRU
+- deep echo state network
+- NARMA-10, Mackey-Glass, Lorenz-63, memory task
+- matched trainable parameters
+- independent tuning draws per arm, same-length tuning
+references:
+- title: On the Parameterization and Initialization of Diagonal State Space Models (S4D, arXiv:2206.11893)
+  url: https://arxiv.org/abs/2206.11893
+  reason: the diagonal state space layer and its initialisation used for the ssm arm
+- title: 'Rank as a memory dial: structure and limits of low-rank echo state networks (arXiv:2612.05144), found in the 2026-12-27
+    search'
+  url: https://arxiv.org/abs/2612.05144
+  reason: echo state networks on NARMA10, Mackey-Glass and Lorenz; no diagonal state space model
+- title: Backpropagation Algorithms and Reservoir Computing in Recurrent Neural Networks for the Forecasting of Complex Spatiotemporal
+    Dynamics (arXiv:1910.05266), found in the 2026-12-27 search
+  url: https://arxiv.org/abs/1910.05266
+  reason: GRU and LSTM against reservoir computing on chaotic forecasting; no state space model
+- title: E000018-r2 (this repository)
+  url: https://github.com/TheVini/experimentsAI-E000018
+  reason: 'parent: GRU and deep reservoir on the same four tasks and data seeds; its final runs are the baselines here'
+fields:
+- sequence modelling
+- state space models
+- reservoir computing
+hypothesis:
+  h1: On the four tasks of E000018-r2 (NARMA-10, Mackey-Glass horizon 40, Lorenz-63 horizon 16 and the 30-step memory task;
+    each final seed on a newly generated sequence, data seed 100 + seed; 10 seeds), a two-layer diagonal state space model
+    with the S4D-Lin initialisation, with the number of channels chosen so that its trainable parameters match the trained
+    GRU (about 12 900), tuned with 12 independent trials of 3 tuning seeds, has (C1) on Mackey-Glass and (C2) on Lorenz a
+    test nRMSE at most 15% above that of the GRU (one-sided Welch tests on the log ratio against ln 1.15) and (C3) on NARMA-10
+    a test nRMSE not more than 15% below that of the GRU (one-sided test against -ln 1.15); the three tests are corrected
+    by Holm and H1 = all three shown.
+  h0: At least one of C1, C2 and C3 is not shown.
+  preregistered_on: '2026-12-27'
+  preregistered_commit: c7165668
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- state space model
+- S4D
+- GRU
+- reservoir computing
+- NARMA-10
+- Mackey-Glass
+- Lorenz
+pros:
+- Pre-registered thresholds, a parameter-matched comparison (12 865 against 12 929 trainable parameters) with the GRU and
+  the reservoir on the same tasks, sequences and data seeds, and the same tuning budget (12 independent trials x 3 tuning
+  seeds) per task for the new arm
+- Shows large effects with intervals that exclude the margin by a wide distance (ratio 29 on Mackey-Glass, 3.8 on Lorenz),
+  so the negative result is not a power problem; reports the opposite result on the memory task (5.5 times lower error than
+  the GRU)
+- Reports parameters, seconds per run (11 to 12 s against 38 to 41 s for the GRU) and divergences per arm, so the comparison
+  is not only about accuracy
+cons:
+- The GRU and deep-reservoir arms are the final runs of E000018-r2 (same tasks, data seeds and tuning budget), not new runs;
+  the ssm arm has 4 tuned hyperparameters against 3 for the GRU and 5 for the reservoir, and the optimizer budget (1500 steps)
+  is the GRU's and may not suit a state space model
+- Four small synthetic tasks and one state space layer type (S4D-Lin, 8 modes, 2 layers, no gating); no claim about S4, Mamba,
+  real data or longer sequences; the memory task is a pure delay that the GRU also fails to learn in the budget given
+- The analysis script had a sign error in the direction of the one-sided p-values that I corrected after seeing the results
+  (the plan text defines the hypotheses unambiguously); the corrected values change C1 and C2 from shown to not shown and
+  C3 stays shown
+potential_benefits: Evidence that a small diagonal state space model is not a drop-in replacement for a GRU on chaotic forecasting
+  at equal trainable parameters and the same optimizer budget, while it is much better at long delays and about 3 times faster
+  to train, which helps choose a recurrent model for short chaotic series or delay tasks
+conclusion: 'H1 is not supported, in line with my expectation of about 20%: with the same trainable parameters as the GRU
+  (about 12 900), a two-layer diagonal state space model (S4D-Lin initialisation, 10 seeds per task, tuned with 12 independent
+  trials of 3 tuning seeds) is far more than 15% worse than the GRU on the two chaotic forecasting tasks: test nRMSE ratio
+  ssm / gru 28.94 [22.34, 37.48] on Mackey-Glass (C1 not shown, Holm p = 1) and 3.84 [2.16, 6.81] on Lorenz (C2 not shown,
+  Holm p = 1), medians 0.199 against 0.0069 and 0.391 against 0.142. C3 is shown (on NARMA-10 the ssm is not more than 15%
+  better than the GRU, ratio 4.17 [2.03, 8.60], Holm p = 4.1e-4; the ssm is in fact worse, median 0.388 against 0.082). Exploratory:
+  on the 30-step memory task the ssm is much better than the GRU (ratio 0.18 [0.15, 0.22]; median 0.173 against 0.919, the
+  GRU does not learn the delay in 1500 steps), and against the deep reservoir the ssm is indistinguishable on NARMA-10 (1.02
+  [0.62, 1.66]) and Lorenz (1.07 [0.65, 1.76]) but 33 times worse on Mackey-Glass and 5 times better on the memory task; the
+  ssm trains in 11 to 12 s against 38 to 41 s for the GRU. Limits: four small synthetic tasks, one state space layer type
+  (S4D-Lin, 8 modes, 2 layers) with the optimizer budget of the GRU, tuned with 4 hyperparameters against 3 for the GRU; the
+  GRU and reservoir results are those of E000018-r2 (not rerun).'
+abstract: Diagonal state space models are a popular alternative to gated recurrent networks, but they are rarely compared
+  with a GRU and a reservoir on small chaotic forecasting tasks at equal parameters. On NARMA-10, Mackey-Glass, Lorenz-63
+  and a 30-step memory task (10 seeds, a new sequence per seed) we compared a two-layer S4D-initialised diagonal state space
+  model with a trained GRU and a deep echo state network, matching trainable parameters (about 12 900) and the tuning budget.
+  The state space model was 28.9 times (Mackey-Glass) and 3.8 times (Lorenz) worse than the GRU in test nRMSE, was not better
+  than it on NARMA-10, and was 5.5 times better on the memory task, where the GRU did not learn the delay. Scope is four synthetic
+  tasks and one state space layer type.
+concluded_on: '2026-12-27'
+findings:
+- id: F-215
+  kind: negative
+  statement: 'With trainable parameters matched to the GRU (12 865 against 12 929), a two-layer S4D-initialised diagonal state
+    space model is not within 15% of the GRU on chaotic forecasting: test nRMSE ratio ssm / gru 28.94 [22.34, 37.48] on Mackey-Glass
+    and 3.84 [2.16, 6.81] on Lorenz (10 seeds, new sequence per seed, Holm over 3; H1 not supported), and it is not better
+    than the GRU on NARMA-10 (4.17 [2.03, 8.60]).'
+- id: F-216
+  kind: exploratory
+  statement: On the 30-step memory task the same state space model has 5.5 times lower test nRMSE than the GRU (ratio 0.18
+    [0.15, 0.22]; medians 0.173 and 0.919, the GRU does not learn the delay in 1500 steps) and trains in 11 to 12 s against
+    38 to 41 s (exploratory, uncorrected).
+ers:
+  conclusion:
+    date: '2026-12-27'
+    N: 2.5
+    E: 2.5
+    R: 3.0
+    trl: 3
+    A: 1.5
+    C: 2.5
+    justification:
+      N: 'The two 2026-12-27 searches (snippet-level) found echo state networks on NARMA10, Mackey-Glass and Lorenz (arXiv:2612.05144),
+        GRU against reservoir computing on chaotic forecasting (arXiv:1910.05266) and a diagonal linear recurrence only inside
+        a reservoir, but no head-to-head of a trained diagonal state space model, a GRU and a reservoir on these tasks with
+        matched parameters: a known model on a combination the searches did not find, 2.5.'
+      E: H1 is not confirmed (C1 and C2 not shown, C3 shown), ten seeds with a new sequence per seed, large effects whose intervals are far from the margin (ratio 29 and 3.8 against
+        1.15) and a Holm-corrected test; but the contrasts were pre-registered as non-inferiority, the baselines were not
+        rerun, and the tasks are four small synthetic ones, so 2.5.
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit c7165668); one-command script; the baselines
+        are committed in results/baseline from E000018-r2; synthetic data, nothing downloaded; 00:35:35 of summed run time;
+        no clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory experiment on small synthetic sequence tasks; no application.'
+      A: 'No gain for the stated purpose: the state space model is not a drop-in GRU replacement on chaotic forecasting, but
+        it learns a 30-step delay that the GRU does not and trains about 3 times faster, a narrow synthetic result: 1.5.'
+      C: 'State space models and their comparison with recurrent networks and reservoirs are an active topic (the searches
+        returned 2025 and 2026 papers on reservoirs with diagonal recurrence and chaotic forecasting benchmarks), but this
+        small-task comparison is a side question: 2.5.'
+    search_queries:
+    - diagonal state space model S4D versus GRU and echo state network NARMA-10 Mackey-Glass Lorenz time series prediction
+      equal parameters
+    - linear recurrent unit diagonal RNN chaotic time series forecasting compared with GRU and reservoir computing small data
+  last_commit:
+    date: '2026-12-27'
+    N: 2.5
+    E: 2.5
+    R: 3.0
+    trl: 3
+    A: 1.5
+    C: 2.5
+    justification:
+      N: 'The two 2026-12-27 searches (snippet-level) found echo state networks on NARMA10, Mackey-Glass and Lorenz (arXiv:2612.05144),
+        GRU against reservoir computing on chaotic forecasting (arXiv:1910.05266) and a diagonal linear recurrence only inside
+        a reservoir, but no head-to-head of a trained diagonal state space model, a GRU and a reservoir on these tasks with
+        matched parameters: a known model on a combination the searches did not find, 2.5.'
+      E: H1 is not confirmed (C1 and C2 not shown, C3 shown), ten seeds with a new sequence per seed, large effects whose intervals are far from the margin (ratio 29 and 3.8 against
+        1.15) and a Holm-corrected test; but the contrasts were pre-registered as non-inferiority, the baselines were not
+        rerun, and the tasks are four small synthetic ones, so 2.5.
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit c7165668); one-command script; the baselines
+        are committed in results/baseline from E000018-r2; synthetic data, nothing downloaded; 00:35:35 of summed run time;
+        no clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory experiment on small synthetic sequence tasks; no application.'
+      A: 'No gain for the stated purpose: the state space model is not a drop-in GRU replacement on chaotic forecasting, but
+        it learns a 30-step delay that the GRU does not and trains about 3 times faster, a narrow synthetic result: 1.5.'
+      C: 'State space models and their comparison with recurrent networks and reservoirs are an active topic (the searches
+        returned 2025 and 2026 papers on reservoirs with diagonal recurrence and chaotic forecasting benchmarks), but this
+        small-task comparison is a side question: 2.5.'
+    search_queries:
+    - diagonal state space model S4D versus GRU and echo state network NARMA-10 Mackey-Glass Lorenz time series prediction
+      equal parameters
+    - linear recurrent unit diagonal RNN chaotic time series forecasting compared with GRU and reservoir computing small data

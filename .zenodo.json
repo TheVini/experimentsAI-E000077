@@ -1,0 +1,23 @@
+{
+  "title": "E000077: Diagonal state space model against the trained GRU and the deep reservoir on four sequence tasks, with matched trainable parameters",
+  "upload_type": "dataset",
+  "description": "Diagonal state space models are a popular alternative to gated recurrent networks, but they are rarely compared with a GRU and a reservoir on small chaotic forecasting tasks at equal parameters. On NARMA-10, Mackey-Glass, Lorenz-63 and a 30-step memory task (10 seeds, a new sequence per seed) we compared a two-layer S4D-initialised diagonal state space model with a trained GRU and a deep echo state network, matching trainable parameters (about 12 900) and the tuning budget. The state space model was 28.9 times (Mackey-Glass) and 3.8 times (Lorenz) worse than the GRU in test nRMSE, was not better than it on NARMA-10, and was 5.5 times better on the memory task, where the GRU did not learn the delay. Scope is four synthetic tasks and one state space layer type. Code in this record is released under the MIT License; text and results under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Gomes de Barros, Vinicius",
+      "orcid": "0009-0008-5124-9603"
+    }
+  ],
+  "keywords": [
+    "state space model",
+    "S4D",
+    "GRU",
+    "reservoir computing",
+    "NARMA-10",
+    "Mackey-Glass",
+    "Lorenz"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-27"
+}
