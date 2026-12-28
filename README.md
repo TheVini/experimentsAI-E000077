@@ -16,7 +16,8 @@ This repository is one experiment of the [experimentsAI](https://github.com/TheV
 | Fields that may benefit | sequence modelling, state space models, reservoir computing |
 | Relevance at conclusion | 2.30N 2.5 · E 2.5 · R 3 · T 1.25 · A 1.5 · C 2.5 |
 | Relevance at last commit | 2.30N 2.5 · E 2.5 · R 3 · T 1.25 · A 1.5 · C 2.5 |
-| DOI (Zenodo) | pending |
+| DOI (Zenodo) | [10.5281/zenodo.25722117](https://doi.org/10.5281/zenodo.25722117) (all versions); v1.0.0: [10.5281/zenodo.25722118](https://doi.org/10.5281/zenodo.25722118) |
+| Hugging Face dataset | [Vigomba/experimentsAI-E000077](https://huggingface.co/datasets/Vigomba/experimentsAI-E000077) |
 <!-- END:index-row -->
 
 Author: Vinicius Gomes de Barros ([ORCID 0009-0008-5124-9603](https://orcid.org/0009-0008-5124-9603), [LinkedIn](https://www.linkedin.com/in/vinicius-g-9364885a/)).
